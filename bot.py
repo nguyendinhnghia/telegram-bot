@@ -2,11 +2,36 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, ContextTypes, filters
 from datetime import datetime
 
+from flask import Flask
+from threading import Thread
+import os
+
+# =========================
+# CẤU HÌNH
+# =========================
+
 TOKEN = "8838024504:AAFIz5yEXfR2GjDV0i03sB7ECBAjgaQIznA"
 OWNER_ID = 5846340711
 
-async def auto_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
+# =========================
+# FLASK WEB SERVER CHO RENDER
+# =========================
 
+web = Flask(__name__)
+
+@web.route("/")
+def home():
+    return "Bot is running!"
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    web.run(host="0.0.0.0", port=port)
+
+# =========================
+# TELEGRAM BOT
+# =========================
+
+async def auto_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.effective_user
     text = update.message.text
 
@@ -35,6 +60,10 @@ async def auto_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "Vui lòng chờ trong giây lát, bạn sẽ được phản hồi sớm nhất."
     )
 
+# =========================
+# KHỞI TẠO BOT
+# =========================
+
 app = Application.builder().token(TOKEN).build()
 
 app.add_handler(
@@ -43,4 +72,8 @@ app.add_handler(
 
 print("🤖 Bot đang chạy...")
 
+# Chạy Flask để Render nhận port
+Thread(target=run_web).start()
+
+# Chạy Telegram Bot
 app.run_polling()
