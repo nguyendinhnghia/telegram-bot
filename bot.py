@@ -2,7 +2,7 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, ContextTypes, filters
 from datetime import datetime
 
-TOKEN = "8884032845:AAHQiCAkP_1VYaXzd-niWAdXOvfNpfmYgW8"
+TOKEN = "8838024504:AAFIz5yEXfR2GjDV0i03sB7ECBAjgaQIznA"
 OWNER_ID = 5846340711
 
 async def auto_reply(update: Update, context: ContextTypes.DEFAULT_TYPE):
